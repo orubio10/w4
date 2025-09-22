@@ -1,0 +1,22 @@
+Design Memo (Undo/Redo Stack + Help Desk Queue)
+
+A) Why a stack for undo/redo?
+Undo/redo is naturally Last-In, First-Out. The most recent action is the first we want to undo.
+A singly linked Stack makes push/pop O(1) with no reallocation. Clearing redo is as simple
+as resetting that stack to a fresh instance.
+
+B) Why a queue for help desk?
+Ticket order must match arrival order. A Queue is First-In, First-Out, so the first customer
+added is helped first. With front and rear pointers, enqueue and dequeue are both O(1).
+
+C) How do these differ from Python lists?
+Python lists are dynamic arrays. Pushing/popping from the end is usually amortized O(1) but
+removing from the front is O(n) due to shifting. Our Queue removes from the front in O(1).
+Both structures use linked Nodes to avoid hidden resizing and to keep strict O(1) ops at the
+edges. Memory is one node per element with pointer links.
+
+D) When to use a Stack vs. Queue?
+Use a Stack when you need reverse-order access: undo histories, back/forward navigation,
+parsing, nested scopes. Use a Queue when order must be preserved: task schedulers, print
+spoolers, customer service lines, BFS. These choices line up with the requirements in the
+prompts and produce simple, predictable behavior.

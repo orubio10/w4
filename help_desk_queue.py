@@ -1,52 +1,85 @@
-# Import the Node class you created in node.py
 from node import Node
 
-# Implement your Queue class here
 class Queue:
-    # Delete the following line and implement your Queue class
-    pass
-    
+    """First-In, First-Out queue implemented with singly linked nodes."""
+    def __init__(self):
+        self.front = None  # head
+        self.rear = None   # tail
+        self._size = 0
 
+    def enqueue(self, value):
+        n = Node(value)
+        if not self.front:
+            self.front = self.rear = n
+        else:
+            self.rear.next = n
+            self.rear = n
+        self._size += 1
 
-def run_help_desk():
-    # Create an instance of the Queue class
-    
+    def dequeue(self):
+        if not self.front:
+            return None
+        n = self.front
+        self.front = n.next
+        if self.front is None:
+            self.rear = None
+        n.next = None
+        self._size -= 1
+        return n.value
+
+    def peek(self):
+        return None if not self.front else self.front.value
+
+    def print_queue(self):
+        if not self.front:
+            print("(none)")
+            return
+        cur = self.front
+        while cur:
+            print(f"- {cur.value}")
+            cur = cur.next
+
+def run_cli():
+    q = Queue()
+    MENU = """--- Help Desk Ticketing System ---
+1. Add customer
+2. Help next customer
+3. View next customer
+4. View all waiting customers
+5. Exit
+Select an option: """
 
     while True:
-        print("\n--- Help Desk Ticketing System ---")
-        print("1. Add customer")
-        print("2. Help next customer")
-        print("3. View next customer")
-        print("4. View all waiting customers")
-        print("5. Exit")
-        choice = input("Select an option: ")
+        try:
+            choice = input(MENU).strip()
+        except EOFError:
+            break
 
         if choice == "1":
-            name = input("Enter customer name: ")
-            # Add the customer to the queue
-            
-            
-            print(f"{name} added to the queue.")
+            name = input("Enter customer name: ").strip()
+            if name:
+                q.enqueue(name)
+                print(f"{name} added to the queue.\n")
         elif choice == "2":
-            # Help the next customer in the queue and return message that they were helped
-            pass # delete this line
-
-
+            val = q.dequeue()
+            if val is None:
+                print("No customers waiting.\n")
+            else:
+                print(f"Helped: {val}\n")
         elif choice == "3":
-            # Peek at the next customer in the queue and return their name
-            pass # delete this line
-
-
+            val = q.peek()
+            if val is None:
+                print("No customers waiting.\n")
+            else:
+                print(f"Next customer: {val}\n")
         elif choice == "4":
-            # Print all customers in the queue
-            print("\nWaiting customers:")
-            
-
+            print("Waiting customers:")
+            q.print_queue()
+            print()
         elif choice == "5":
-            print("Exiting Help Desk System.")
             break
         else:
-            print("Invalid option.")
+            print("Please enter 1-5.\n")
 
 if __name__ == "__main__":
-    run_help_desk()
+    run_cli()
